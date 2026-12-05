@@ -1,11 +1,24 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aule Engineering — Website Privacy Notice</title>
 <link rel="canonical" href="https://auleengineering.com/privacy.html">
-<style>body{background:white;color:#22273a;font:16px/1.7 system-ui,Arial,sans-serif;max-width:780px;margin:auto;padding:35px 24px 75px}
-h1,h2{font-family:Georgia,serif;color:#1e2550}h1{font-size:36px}h2{font-size:24px;margin-top:28px}
-a{color:#363e8e}p{margin:12px 0}</style></head><body>
-<p><a href="index.html">Back to Aule Engineering</a></p>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="privacy-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap headrow">
+    <div class="brand-mark">
+      <img src="logo.png" alt="Aule Engineering" width="152" height="95">
+    </div>
+    <a class="navlink" href="./">Back to home</a>
+  </div>
+</header>
+<main class="wrap privacy-main" id="main" tabindex="-1">
 <h1>Website Privacy Notice</h1>
 <p>Effective upon publication: October 29, 2026. Operated by Aule Engineering Consultants, LLC,
 Florida, USA. This notice applies to auleengineering.com and www.auleengineering.com.</p>
@@ -49,11 +62,13 @@ future analytics for this browser here. Disabling tries to erase the website's a
 cookies and stops new analytics events; Google may retain data collected before opt-out.
 Where your jurisdiction requires advance opt-in consent, this notice and opt-out alone
 may not satisfy local requirements, and additional regional controls may be required.</p>
-<section id="analytics-controls" aria-label="Google Analytics preferences">
+<section class="preferences" id="analytics-controls" aria-label="Google Analytics preferences">
   <h3>Analytics preference for this browser</h3>
   <p id="aule-analytics-status" role="status">Website usage analytics: on</p>
-  <button type="button" id="aule-analytics-reject">Turn analytics off</button>
-  <button type="button" id="aule-analytics-accept">Turn analytics on</button>
+  <div class="preference-actions">
+    <button class="btn" type="button" id="aule-analytics-reject">Turn analytics off</button>
+    <button class="btn" type="button" id="aule-analytics-accept">Turn analytics on</button>
+  </div>
 </section>
 <h2>Other external services</h2>
 <p>Our website references Google's hosted web fonts, which can result in browser requests
@@ -68,5 +83,7 @@ We do not sell website analytics data. If a jurisdiction requires prior consent,
 additional region-specific consent controls are necessary before collecting analytics.</p>
 <p>Contact <a href="mailto:mplepera@auleengineering.com">mplepera@auleengineering.com</a>
 regarding website privacy questions and choices. We will update this notice for material changes.</p>
+</main>
 <script src="privacy-analytics.js" defer></script>
-</body></html>
+</body>
+</html>
