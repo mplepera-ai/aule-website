@@ -22,11 +22,11 @@ and attempts to reach contact details.
 | `service_impression` | One of four engineering capabilities is at least 25% visible on the page | `service_name` |
 | `tool_impression` | Copestone or StormRoute calculator card is at least 25% visible | `tool_name` |
 | `tool_launch_click` | A visitor clicked the link to launch Copestone or StormRoute | `tool_name`, `placement`, `destination_domain` |
-| `service_request_click` | Header or hero Request Engineering Services CTA clicked | `placement` |
+| `service_request_click` | Discuss your project clicked in the header, hero, or services section | `placement` |
 | `contact_copy_click` | Phone/email copy button clicked | `contact_method` |
 | `section_view` | A section is at least 25% visible | `section_name` |
 | `navigation_click` | Services, About, Calculators or Contact navigation clicked | `navigation_target` |
-| `cta_click` | View Capabilities clicked | `cta_name`, `placement` |
+| `cta_click` | View services clicked | `cta_name`, `placement` |
 | `scroll_depth` | 25%, 50%, 75%, or 90% of document reached | `scroll_milestone` |
 
 Every event includes a fixed `site_page` label, query-free `page_location`, and a
@@ -100,9 +100,9 @@ Additional useful reports:
 - [ ] Scroll calculator cards into view; verify impressions.
 - [ ] Click Copestone and StormRoute; each emits exactly one `tool_launch_click` with the
       correct tool name; target links are unchanged.
-- [ ] Click two Request Engineering Services buttons; confirm distinct header/hero placements.
+- [ ] On desktop, click Discuss your project in the header, hero, and services section and confirm distinct placements.
 - [ ] Click contact copy buttons; only `contact_method=phone/email` is reported, not the actual value.
-- [ ] Verify menu navigation, View Capabilities and broad scroll milestones.
+- [ ] Verify menu navigation, View services and broad scroll milestones.
 - [ ] Privacy page → Turn analytics off; reload. Confirm no GA4 script or events are transmitted.
 - [ ] Privacy page → Turn analytics on; confirm a page view occurs again.
 - [ ] Reconfirm the opt-out on both apex and www hostnames (subject to browser cookie restrictions).

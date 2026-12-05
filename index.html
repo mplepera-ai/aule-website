@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aule Engineering</title>
-<meta name="description" content="Aule Engineering Consultants, LLC — Florida engineering consulting: pool &amp; spa, civil &amp; site, construction engineering, and project representation.">
+<title>Florida Engineering Design &amp; Permitting | Aule Engineering</title>
+<meta name="description" content="Work directly with Matthew LePera, PE, on Florida engineering design, permitting, and construction support for pool and spa, civil and site, and other projects.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,11 +31,14 @@
      not swapped for a dark theme. */
 
   *{box-sizing:border-box}
+  html{scroll-padding-block-start:calc(106px + env(safe-area-inset-top,0px));}
   body{background:var(--bg); color:var(--ink); font-family:var(--font-body); line-height:1.6; margin:0;}
   .wrap{max-width:780px; margin-inline:auto; padding-inline:20px;}
-  h1,h2,h3{font-family:var(--font-display); text-wrap:balance; margin:0; color:var(--navy);}
+  h1,h2,h3{font-family:var(--font-display); line-height:1.2; text-wrap:balance; margin:0; color:var(--navy);}
   p{margin:0;}
   a{color:inherit;}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--brand); outline-offset:3px;}
+  .section-title{font-size:1.5rem; font-weight:600;}
   .eyebrow{
     font-family:var(--font-mono); font-size:.72rem; letter-spacing:.12em;
     text-transform:uppercase; color:var(--slate); display:block;
@@ -49,8 +52,10 @@
   .mark{display:flex; align-items:center;}
   .mark .logo-img{height:64px; width:auto; flex:none;}
   nav{display:flex; align-items:center; gap:26px; flex-wrap:wrap;}
-  nav a.navlink{font-size:.92rem; color:var(--muted); text-decoration:none; border-bottom:1px solid transparent;}
+  nav a.navlink{display:flex; align-items:center; min-height:32px; font-size:.92rem; color:var(--muted); text-decoration:none; border-bottom:1px solid transparent;}
   nav a.navlink:hover{color:var(--brand); border-color:var(--brand);}
+  .skip-link{position:absolute; top:8px; left:12px; z-index:6; transform:translateY(calc(-100% - 16px)); padding:8px 12px; background:var(--bg); color:var(--brand);}
+  .skip-link:focus{transform:none;}
 
   .btn{
     font-family:var(--font-body); font-weight:600; font-size:.92rem;
@@ -59,26 +64,42 @@
     display:inline-flex; align-items:center; gap:8px; white-space:nowrap;
   }
   .btn.solid{background:var(--brand); color:var(--bg); border-color:var(--brand);}
-  .btn:focus-visible{outline:2px solid var(--brand); outline-offset:2px;}
 
-  .hero{padding-block:64px 52px; position:relative; overflow:hidden;}
+  .hero{padding-block:56px 48px; position:relative; isolation:isolate; border-top:0;}
   .hero .grid-mark{
-    position:absolute; right:-40px; top:10px; width:200px; height:200px;
+    position:absolute; z-index:-1; right:0; top:10px; width:160px; height:160px;
     background-image:
       linear-gradient(rgba(54,62,142,.14) 1px, transparent 1px),
       linear-gradient(90deg, rgba(54,62,142,.14) 1px, transparent 1px);
     background-size:20px 20px; opacity:.6; pointer-events:none;
   }
-  .hero h1{font-size:clamp(2rem,4.6vw,2.7rem); max-width:19ch; font-weight:600;}
+  .hero h1{font-size:clamp(2rem,4.6vw,2.7rem); max-width:23ch; font-weight:600;}
   .hero p.lede{margin-top:18px; max-width:54ch; color:var(--muted); font-size:1.08rem;}
-  .hero .ctarow{display:flex; gap:12px; margin-top:30px; flex-wrap:wrap;}
+  .hero .ctarow{display:flex; gap:12px; margin-top:24px; flex-wrap:wrap;}
+  .hero-credential{margin-top:16px; font-size:.9rem; color:var(--brand);}
+  .hero-credential a{text-underline-offset:3px;}
+
+  @media (max-width:720px){
+    html{scroll-padding-block-start:12px;}
+    header{position:static;}
+    .headrow{gap:4px; padding-block:8px;}
+    .mark .logo-img{height:56px;}
+    nav{flex-basis:100%; gap:4px 14px;}
+    nav a.navlink{min-height:36px;}
+    .header-cta{display:none;}
+    .hero{padding-block:36px;}
+    .hero .grid-mark{width:140px; height:140px; opacity:.35;}
+  }
 
   section{padding-block:48px; border-top:1px solid var(--line);}
-  .cap-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:30px;}
+  .cap-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:24px;}
   @media (max-width:560px){ .cap-grid{grid-template-columns:1fr;} }
   .cap{min-width:0;}
   .cap h3{font-size:1.15rem; font-weight:600;}
   .cap p{margin-top:8px; color:var(--muted); font-size:.96rem;}
+  .cap .cap-intake{font-size:.88rem;}
+  .cap-intake strong{color:var(--ink); display:block; font-weight:600;}
+  .services-action{margin-top:24px;}
 
   .about-grid{display:flex; gap:40px; margin-top:28px; flex-wrap:wrap;}
   .about-bio{flex:1 1 360px; min-width:0;}
@@ -113,16 +134,18 @@
   .tool-card .btn{align-self:flex-start; margin-top:4px;}
   .tool-card .soon{font-family:var(--font-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--slate);}
 
-  .contact-grid{display:flex; gap:40px; flex-wrap:wrap; margin-top:26px;}
-  .contact-item{min-width:220px;}
-  .contact-item .v{font-family:var(--font-mono); font-size:1.15rem; margin-top:6px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .contact-grid{display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:24px; margin-top:26px;}
+  @media (max-width:560px){ .contact-grid{grid-template-columns:minmax(0,1fr);} }
+  .contact-item .v{font-family:var(--font-mono); font-size:1rem; margin-top:6px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .contact-item .v a{color:var(--brand); min-width:0; overflow-wrap:anywhere; text-underline-offset:3px;}
   .copybtn{
     font-family:var(--font-body); font-size:.68rem; letter-spacing:.06em; text-transform:uppercase;
     border:1px solid var(--line-strong); background:none; color:var(--muted); border-radius:3px;
-    padding:4px 9px; cursor:pointer;
+    min-height:32px; padding:4px 9px; cursor:pointer;
   }
   .copybtn:hover{border-color:var(--brand); color:var(--brand);}
-  .copybtn[data-done="1"]{color:var(--brand); border-color:var(--brand);}
+  .copy-status{font-size:.9rem; color:var(--navy);}
+  .copy-status:not(:empty){margin-top:12px;}
   .intake-note{margin-top:28px; max-width:56ch;}
   .intake-note .eyebrow{margin-bottom:8px;}
   .intake-note ul{margin:10px 0 0; padding-left:18px; color:var(--muted); font-size:.95rem; display:flex; flex-direction:column; gap:6px;}
@@ -133,61 +156,69 @@
 </style>
 </head>
 <body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
 <header>
   <div class="wrap headrow">
     <div class="mark">
-      <img src="logo.png" alt="Aule Engineering" class="logo-img">
+      <img src="logo.png" alt="Aule Engineering" class="logo-img" width="1000" height="623">
     </div>
-    <nav>
+    <nav aria-label="Primary">
       <a class="navlink" data-analytics-nav="services" href="#services">Services</a>
       <a class="navlink" data-analytics-nav="about" href="#about">About</a>
       <a class="navlink" data-analytics-nav="tools" href="#tools">Calculators</a>
       <a class="navlink" data-analytics-nav="contact" href="#contact">Contact</a>
-      <a class="btn solid" data-analytics-cta="request_services" data-analytics-placement="header" href="#contact">Request Engineering Services</a>
+      <a class="btn solid header-cta" data-analytics-cta="request_services" data-analytics-placement="header" href="#contact">Discuss your project</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="hero" data-analytics-section="hero" style="border-top:none;">
+<main class="wrap" id="main" tabindex="-1">
+  <section class="hero" data-analytics-section="hero">
     <div class="grid-mark" aria-hidden="true"></div>
-    <span class="eyebrow">Florida Engineering Consultants</span>
-    <h1 style="margin-top:12px;">Civil, structural and hydraulic engineering for projects across Florida.</h1>
-    <p class="lede">Aule Engineering Consultants, LLC provides engineering design, review, permitting and construction support for residential, commercial and municipal projects &mdash; led directly by a Florida-licensed Professional Engineer.</p>
+    <h1>Engineering design and permitting support across Florida</h1>
+    <p class="lede">Work directly with Matthew LePera, PE, on pool and spa, civil and site, or construction engineering. Share your project location and any plans or permit comments you have so we can discuss scope and timing.</p>
     <div class="ctarow">
-      <a class="btn solid" data-analytics-cta="request_services" data-analytics-placement="hero" href="#contact">Request Engineering Services</a>
-      <a class="btn" data-analytics-cta="view_capabilities" href="#services">View Capabilities</a>
+      <a class="btn solid" data-analytics-cta="request_services" data-analytics-placement="hero" href="#contact">Discuss your project</a>
+      <a class="btn" data-analytics-cta="view_capabilities" href="#services">View services</a>
     </div>
+    <p class="hero-credential"><a href="https://fbpe.org/licensure/licensee-search/">Florida engineering business registration No. 37885</a></p>
   </section>
 
-  <section id="services" data-analytics-section="services">
-    <span class="eyebrow">Engineering Capabilities</span>
+  <section id="services" aria-labelledby="services-title" tabindex="-1" data-analytics-section="services">
+    <h2 class="section-title" id="services-title">Engineering services</h2>
     <div class="cap-grid">
       <div class="cap" data-analytics-service="Pool &amp; Spa Engineering">
         <h3>Pool &amp; Spa Engineering</h3>
-        <p>Structural and hydraulic engineering for residential and commercial pools, spas, equipment modifications, and permitting.</p>
+        <p>Structural and hydraulic design or review for residential and commercial pools, spas, and equipment changes, with plans and calculations scoped for permitting.</p>
+        <p class="cap-intake"><strong>Helpful to send</strong> Existing plans, equipment details, or permit comments.</p>
       </div>
       <div class="cap" data-analytics-service="Civil &amp; Site Engineering">
         <h3>Civil &amp; Site Engineering</h3>
-        <p>Site grading, drainage, utilities, pavement, and water and sewer infrastructure, with permit coordination.</p>
+        <p>Site plans and engineering for grading, drainage, pavement, and water and sewer infrastructure, with permit coordination.</p>
+        <p class="cap-intake"><strong>Helpful to send</strong> A survey or site plan and a brief description of the site work or drainage issue.</p>
       </div>
       <div class="cap" data-analytics-service="Construction Engineering">
         <h3>Construction Engineering</h3>
-        <p>Engineering support during construction &mdash; field evaluations, design clarification, and conformance review.</p>
+        <p>Field evaluations, design clarification, and review for conformance with project documents when questions come up during construction.</p>
+        <p class="cap-intake"><strong>Helpful to send</strong> Relevant drawings, site photos, and the field question.</p>
       </div>
       <div class="cap" data-analytics-service="Project &amp; Owner Representation">
         <h3>Project &amp; Owner Representation</h3>
-        <p>Engineering-led coordination, constructability review, agency coordination, and project management.</p>
+        <p>Engineering-led project management, constructability review, and coordination with design teams and agencies for owners.</p>
+        <p class="cap-intake"><strong>Helpful to send</strong> The project scope, upcoming milestones, and decisions where you need support.</p>
       </div>
+    </div>
+    <div class="services-action">
+      <a class="btn" data-analytics-cta="request_services" data-analytics-placement="services" href="#contact">Discuss your project</a>
     </div>
   </section>
 
-  <section id="about" data-analytics-section="about">
-    <span class="eyebrow">Experienced Leadership, Independent Attention</span>
+  <section id="about" aria-labelledby="about-title" tabindex="-1" data-analytics-section="about">
+    <h2 class="section-title" id="about-title">Meet the principal</h2>
     <div class="about-grid">
       <div class="about-bio">
-        <h2 style="font-size:1.4rem;">Principal's background</h2>
-        <p>Aule Engineering Consultants is a Florida engineering practice led directly by its principal, with no layers between the client and the engineer doing the work. Matthew LePera, PE brings over a decade of municipal engineering, capital-program, and public-infrastructure experience to every project, including managing a 63-person engineering division and delivering infrastructure programs ranging from multi-million-dollar to $100M-plus.</p>
+        <p>Aule Engineering Consultants is a Florida practice led by Matthew LePera, PE. Matthew reviews your project and works directly with you on the agreed scope.</p>
+        <p>Matthew brings more than a decade of municipal engineering, capital-program, and public-infrastructure experience. In his prior municipal roles, he managed a 63-person engineering division and delivered infrastructure programs ranging from several million dollars to more than $100 million.</p>
       </div>
       <div class="creds">
         <div class="who">Matthew LePera, PE</div>
@@ -203,7 +234,7 @@
   </section>
 
   <section id="process" data-analytics-section="process">
-    <span class="eyebrow">How We Work</span>
+    <h2 class="section-title">How we work</h2>
     <div class="steps">
       <div class="step">
         <div class="idx">01</div>
@@ -242,9 +273,9 @@
     </div>
   </section>
 
-  <section id="tools" data-analytics-section="tools">
+  <section id="tools" aria-labelledby="tools-title" tabindex="-1" data-analytics-section="tools">
     <span class="eyebrow">Engineering Calculators</span>
-    <h2 style="margin-top:12px; font-size:1.4rem;">Tools used in Aule's practice.</h2>
+    <h2 id="tools-title" style="margin-top:12px; font-size:1.4rem;">Tools used in Aule's practice.</h2>
     <p style="color:var(--muted); margin-top:10px; max-width:56ch;">Calculators developed by <a href="https://currentandcraft.net/" target="_blank" rel="noopener noreferrer">Current &amp; Craft, LLC</a> and used by Aule under license in its own engineering practice, made available here as a reference. Results are a working aid &mdash; not a substitute for a sealed engineering review.</p>
     <div class="tools-grid">
       <div class="tool-card" data-analytics-tool="copestone">
@@ -260,31 +291,31 @@
     </div>
   </section>
 
-  <section id="contact" data-analytics-section="contact" style="border-bottom:none;">
-    <span class="eyebrow">Get in Touch</span>
-    <h2 style="margin-top:12px; font-size:1.5rem;">Request engineering services.</h2>
-    <p style="color:var(--muted); margin-top:10px; max-width:50ch;">Reach out by phone or email with your project, and Aule Engineering will follow up with scope and timing.</p>
+  <section id="contact" aria-labelledby="contact-title" tabindex="-1" data-analytics-section="contact">
+    <h2 class="section-title" id="contact-title">Discuss your project</h2>
+    <p style="color:var(--muted); margin-top:10px; max-width:50ch;">Call or email Aule with a few project details so we can discuss scope and timing.</p>
     <div class="contact-grid">
       <div class="contact-item">
         <span class="eyebrow">Phone</span>
         <div class="v">
-          <span id="phoneText">(239) 898-1664</span>
-          <button class="copybtn" id="copyPhone" data-analytics-contact="phone" type="button">Copy</button>
+          <a id="phoneText" href="tel:+12398981664">(239) 898-1664</a>
+          <button class="copybtn" id="copyPhone" data-analytics-contact="phone" type="button" aria-label="Copy phone number" hidden>Copy</button>
         </div>
       </div>
       <div class="contact-item">
         <span class="eyebrow">Email</span>
         <div class="v">
-          <span id="emailText">mplepera@auleengineering.com</span>
-          <button class="copybtn" id="copyEmail" data-analytics-contact="email" type="button">Copy</button>
+          <a id="emailText" href="mailto:mplepera@auleengineering.com">mplepera@auleengineering.com</a>
+          <button class="copybtn" id="copyEmail" data-analytics-contact="email" type="button" aria-label="Copy email address" hidden>Copy</button>
         </div>
       </div>
     </div>
+    <p class="copy-status" id="copy-status" role="status"></p>
     <div class="intake-note">
-      <span class="eyebrow">To get a quote back quickly, include:</span>
+      <span class="eyebrow">Useful project details</span>
       <ul>
-        <li>Project type and location (city/county)</li>
-        <li>Residential or commercial</li>
+        <li>Project type, city or county, and a short description of the work</li>
+        <li>Residential, commercial, municipal, or other project</li>
         <li>Plans, permit comments, or calculations, if you have them</li>
         <li>Target timeline</li>
       </ul>
@@ -299,42 +330,32 @@
 </footer>
 
 <script>
-  function wireCopy(btnId, textId){
-    var btn = document.getElementById(btnId);
-    var el = document.getElementById(textId);
-    if(!btn || !el) return;
-    btn.addEventListener('click', function(){
-      var value = el.textContent;
-      function done(){
-        btn.textContent = 'Copied';
-        btn.setAttribute('data-done','1');
-        setTimeout(function(){ btn.textContent='Copy'; btn.removeAttribute('data-done'); }, 1600);
-      }
-      try{
-        navigator.clipboard.writeText(value).then(done).catch(function(){
-          try{
-            var range = document.createRange();
-            range.selectNodeContents(el);
-            var sel = window.getSelection();
-            sel.removeAllRanges();
-            sel.addRange(range);
-            done();
-          }catch(e){}
-        });
-      }catch(e){
-        try{
-          var range = document.createRange();
-          range.selectNodeContents(el);
-          var sel = window.getSelection();
-          sel.removeAllRanges();
-          sel.addRange(range);
-          done();
-        }catch(e2){}
+  const copyStatus = document.getElementById('copy-status');
+  function wireCopy(buttonId, linkId, label) {
+    const button = document.getElementById(buttonId);
+    const link = document.getElementById(linkId);
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      copyStatus.textContent = '';
+      try {
+        await navigator.clipboard.writeText(link.textContent.trim());
+        copyStatus.textContent = `${label} copied.`;
+      } catch {
+        const selection = window.getSelection();
+        if (selection) {
+          const range = document.createRange();
+          range.selectNodeContents(link);
+          selection.removeAllRanges();
+          selection.addRange(range);
+          copyStatus.textContent = `${label} selected. Copy it manually.`;
+        } else {
+          copyStatus.textContent = `Select the ${label.toLowerCase()} and copy it manually.`;
+        }
       }
     });
   }
-  wireCopy('copyPhone','phoneText');
-  wireCopy('copyEmail','emailText');
+  wireCopy('copyPhone', 'phoneText', 'Phone number');
+  wireCopy('copyEmail', 'emailText', 'Email address');
 
   // Privacy-aware site analytics is handled by privacy-analytics.js.
   // No phone numbers, email addresses, form data, or project data are included in GA4 events.
