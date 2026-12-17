@@ -23,7 +23,14 @@
     copestone: "Copestone",
     stormroute: "StormRoute"
   };
-  const pageName = location.pathname.toLowerCase().endsWith("/privacy.html") ? "privacy" : "home";
+  const path = location.pathname.toLowerCase();
+  const pageName = path.endsWith("/privacy.html") ? "privacy" :
+    path.startsWith("/pool-engineering") ? "pool_engineering" : "home";
+  const pageTitles = {
+    privacy: "Aule Engineering | Website Privacy Notice",
+    pool_engineering: "Aule Engineering | Pool and Spa Engineering",
+    home: "Aule Engineering | Home"
+  };
 
   let allowed = false;
   let loaded = false;
@@ -95,8 +102,7 @@
 
   function sendPage() {
     event("page_view", {
-      page_title: pageName === "privacy" ?
-        "Aule Engineering | Website Privacy Notice" : "Aule Engineering | Home"
+      page_title: pageTitles[pageName]
     });
   }
 
@@ -211,6 +217,10 @@
         event("service_request_click", {
           placement: link.dataset.analyticsPlacement || "unknown"
         });
+        return;
+      }
+      if (cta === "pool_page") {
+        event("cta_click", { cta_name: "pool_page", placement: link.dataset.analyticsPlacement || "unknown" });
         return;
       }
       if (cta === "view_capabilities") {

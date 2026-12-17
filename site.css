@@ -203,6 +203,15 @@ a:focus-visible, button:focus-visible {
 .cap .cap-intake { font-size: .9rem; }
 .cap-intake strong { display: block; color: var(--ink); font-weight: 600; }
 .services-action { margin-top: var(--space-4); }
+.cap .cap-more { margin-top: var(--space-2); font-size: .92rem; font-weight: 500; }
+
+.plain-list { display: grid; gap: var(--space-2); margin: var(--space-3) 0 0; padding-inline-start: 1.15em; color: var(--muted); }
+.plain-list strong { color: var(--ink); font-weight: 600; }
+.plain-list li::marker { color: var(--brand); }
+.faq h3 { margin-top: var(--space-4); }
+.faq h3:first-child { margin-top: var(--space-2); }
+.faq p { max-width: 68ch; margin-top: var(--space-1); color: var(--muted); }
+.hero .eyebrow a { color: inherit; }
 
 .about-grid {
   display: grid;
